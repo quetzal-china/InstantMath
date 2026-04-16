@@ -17,7 +17,12 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        val deepSeekApiKey = findViewById<EditText>(R.id.deepseek_api_key)
+        val deepSeekModel = findViewById<EditText>(R.id.deepseek_model)
         val aiEndpoint = findViewById<EditText>(R.id.ai_endpoint)
+
+        deepSeekApiKey.setText(AiPrefs.getDeepSeekApiKey(this))
+        deepSeekModel.setText(AiPrefs.getDeepSeekModel(this))
         aiEndpoint.setText(AiPrefs.getEndpoint(this))
 
         findViewById<Button>(R.id.btn_grant_overlay).setOnClickListener {
@@ -39,6 +44,8 @@ class MainActivity : AppCompatActivity() {
 
         findViewById<Button>(R.id.btn_save_ai).setOnClickListener {
             AiPrefs.setEndpoint(this, aiEndpoint.text.toString().trim())
+            AiPrefs.setDeepSeekApiKey(this, deepSeekApiKey.text.toString().trim())
+            AiPrefs.setDeepSeekModel(this, deepSeekModel.text.toString().trim())
             Toast.makeText(this, "已保存", Toast.LENGTH_SHORT).show()
         }
     }

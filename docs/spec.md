@@ -129,6 +129,12 @@ DeepSeek 只做“增强”，不进入主链路：
 - 返回 3 条候选。
 - 超时（建议 2.5 秒）不阻塞 Copy，提示用户网络慢并保留原文本。
 
+### 6.2.1 DeepSeek 官方 API（OpenAI 兼容）
+
+DeepSeek 官方文档说明其 API 与 OpenAI 格式兼容，并给出 Chat Completions 调用示例（`POST /chat/completions`，`Authorization: Bearer <API_KEY>`）。InstantMath Android 端支持直接填写 DeepSeek API Key 来启用官方对接；不填写 key 时仍可使用自建网关 endpoint。
+
+参考：DeepSeek API Docs 的 Quick Start（Your First API Call）。https://api-docs.deepseek.com/
+
 ### 6.3 抽象接口（不绑定厂商）
 
 建议在客户端层封装为两个接口：

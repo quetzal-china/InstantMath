@@ -15,7 +15,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
 import com.instantmath.ai.AiMode
-import com.instantmath.ai.HttpAiClient
+import com.instantmath.ai.AiClientFactory
 import com.instantmath.R
 import com.instantmath.snippets.Category
 import com.instantmath.snippets.SnippetRepository
@@ -31,7 +31,6 @@ class PanelController(
     private var currentCategory: Category = Category.LINEAR_ALGEBRA
 
     private val repo = SnippetRepository(context)
-    private val aiClient = HttpAiClient(context)
     private val mainHandler = Handler(Looper.getMainLooper())
 
     fun toggle() {
@@ -143,6 +142,7 @@ class PanelController(
             candidatesContainer.removeAllViews()
             toast("AI 处理中…")
 
+            val aiClient = AiClientFactory.create(context)
             aiClient.request(mode, raw) { result ->
                 mainHandler.post {
                     if (!isShown) return@post

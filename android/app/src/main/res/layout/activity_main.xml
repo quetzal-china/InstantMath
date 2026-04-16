@@ -42,10 +42,26 @@
         android:text="停止悬浮浮标" />
 
     <EditText
-        android:id="@+id/ai_endpoint"
+        android:id="@+id/deepseek_api_key"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
+        android:hint="DeepSeek API Key（可选，填写后优先生效）"
+        android:inputType="textPassword" />
+
+    <EditText
+        android:id="@+id/deepseek_model"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:hint="DeepSeek Model（默认 deepseek-chat）"
+        android:inputType="text" />
+
+    <EditText
+        android:id="@+id/ai_endpoint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
         android:hint="AI Endpoint（可选，HTTP POST）"
         android:inputType="textUri" />
 
@@ -54,6 +70,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:text="保存 AI Endpoint" />
+        android:text="保存 AI 配置" />
 
 </LinearLayout>
